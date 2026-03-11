@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JI Serviços - App de Manutenção</title>
+    <style>
+        :root {
+            --primary-dark: #003d7a;
+            --primary-light: #0056b3;
+            --accent-green: #25d366;
+            --bg-body: #f0f2f5;
+            --white: #ffffff;
+            --text-main: #333;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 500px;
+            background: var(--white);
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- CABEÇALHO SUPERIOR --- */
+        header {
+            background: linear-gradient(135deg, var(--primary-light) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            border-bottom-left-radius: 25px;
+            border-bottom-right-radius: 25px;
+        }
+
+        header h1 {
+            font-size: 32px;
+            letter-spacing: 2px;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            margin: 8px 0 0;
+            font-size: 14px;
+            opacity: 0.9;
+            font-weight: 300;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .status-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .badge {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-weight: bold;
+        }
+
+        /* --- FORMULÁRIO --- */
+        .content {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .section-title {
+            font-size: 14px;
+            color: #666;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: block;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+            background: #fafafa;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--primary-light);
+            outline: none;
+            background: #fff;
+        }
+
+        /* --- CARDS DE MÁQUINAS --- */
+        .card-maquina {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            border-left: 6px solid var(--primary-light);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 10px;
+            position: relative;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .card-header h3 {
+            margin: 0;
+            font-size: 16px;
+            color: var(--primary-dark);
+        }
+
+        .btn-remover {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        /* --- BOTÕES DE AÇÃO --- */
+        .actions {
+            position: sticky;
+            bottom: 0;
+            background: white;
+            padding: 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-add {
+            background: #f0f4f8;
+            color: var(--primary-light);
+            border: 2px dashed var(--primary-light);
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-bottom: 15px;
+            transition: 0.2s;
+        }
+
+        .btn-add:hover { background: #e1e9f1; }
+
+        .btn-finalizar {
+            background: var(--accent-green);
+            color: white;
+            border: none;
+            padding: 18px;
+            width: 100%;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: #888;
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <h1>JI SERVIÇOS</h1>
+        <p>Elétrica e Climatização</p>
+        <div class="status-bar">
+            <span class="badge">⚡ ELÉTRICA</span>
+            <span class="badge">❄️ AR-CONDICIONADO</span>
+        </div>
+    </header>
+
+    <div class="content">
+        <span class="section-title">Dados do Cliente</span>
+        <input type="text" id="cliente" placeholder="Nome do Cliente / Empresa">
+        <input type="date" id="data">
+
+        <span class="section-title">Aparelhos em Manutenção</span>
+        <div id="lista-maquinas">
+            </div>
+    </div>
+
+    <div class="actions">
+        <button type="button" class="btn-add" onclick="adicionarMaquina()">+ ADICIONAR NOVA MÁQUINA</button>
+        <button type="button" class="btn-finalizar" onclick="enviarWhatsApp()">
+            <span>ENVIAR VIA WHATSAPP</span>
+        </button>
+    </div>
+
+    <footer>
+        <strong>JI SERVIÇOS</strong><br>
+        Manaus - AM | (92) 98582-1876<br>
+        fjpsjesus@gmail.com
+    </footer>
+</div>
+
+<script>
+    let contador = 0;
+
+    // Data de hoje automática
+    document.getElementById('data').valueAsDate = new Date();
+
+    function adicionarMaquina() {
+        contador++;
+        const lista = document.getElementById('lista-maquinas');
+        const card = document.createElement('div');
+        card.className = 'card-maquina';
+        card.id = 'maq-' + contador;
+
+        card.innerHTML = `
+            <div class="card-header">
+                <h3>MÁQUINA #${contador}</h3>
+                <button class="btn-remover" onclick="removerMaquina(${contador})">Remover</button>
+            </div>
+            <select class="tipo-maq">
+                <option>Split Wall</option>
+                <option>Cassete</option>
+                <option>Piso Teto</option>
+                <option>Janela (ACJ)</option>
+                <option>Multi-Split</option>
+            </select>
+            <input type="text" class="info-maq" placeholder="Marca / Capacidade (Ex: Samsung 12.000 BTUs)">
+            <textarea class="obs-maq" placeholder="Descreva o serviço realizado e observações técnicas..."></textarea>
+        `;
+        lista.appendChild(card);
+    }
+
+    function removerMaquina(id) {
+        document.getElementById('maq-' + id).remove();
+    }
+
+    function enviarWhatsApp() {
+        const cliente = document.getElementById('cliente').value;
+        const dataOriginal = document.getElementById('data').value;
+        const dataFormatada = dataOriginal.split('-').reverse().join('/');
+        const cards = document.querySelectorAll('.card-maquina');
+
+        if (!cliente) {
+            alert("Por favor, informe o nome do cliente.");
+            return;
+        }
+
+        let msg = `*🛠️ JI SERVIÇOS - RELATÓRIO TÉCNICO*%0A%0A`;
+        msg += `*CLIENTE:* ${cliente}%0A`;
+        msg += `*DATA:* ${dataFormatada}%0A`;
+        msg += `------------------------------------------%0A`;
+
+        cards.forEach((card, index) => {
+            const tipo = card.querySelector('.tipo-maq').value;
+            const info = card.querySelector('.info-maq').value;
+            const obs = card.querySelector('.obs-maq').value;
+
+            msg += `*MÁQUINA ${index + 1}:* ${tipo}%0A`;
+            msg += `*MARCA/CAPAC:* ${info || 'Não informada'}%0A`;
+            msg += `*SERVIÇO/OBS:* ${obs || 'Sem observações'}%0A`;
+            msg += `------------------------------------------%0A`;
+        });
+
+        msg += `%0A📱 *Contato:* (92) 98582-1876%0A`;
+        msg += `📧 *E-mail:* fjpsjesus@gmail.com`;
+
+        const fone = "5592985821876";
+        const url = `https://api.whatsapp.com/send?phone=${fone}&text=${msg}`;
+        
+        window.open(url, '_blank');
+    }
+
+    // Inicia com uma máquina já visível
+    adicionarMaquina();
+</script>
+
+</body>
+</html>
